@@ -20,7 +20,7 @@ server, so the plugin ships no third-party libraries at all.
 
 |                    |                                                                           |
 | ------------------ | ------------------------------------------------------------------------- |
-| Server             | Paper 26.3 or newer (`api-version: 26.3`)                                 |
+| Server             | Paper 26.4 or newer (`api-version: 26.4`)                                 |
 | Java               | 25                                                                        |
 | Runtime dependency | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) |
 | Build              | [Maven](https://maven.apache.org/install.html) 3.9+ and a JDK 25          |
@@ -139,19 +139,19 @@ No test needs a Minecraft server, and none touches the network.
 
 ### Releases
 
-CI runs on published GitHub releases only. Publishing a release tagged `v26.3-1.0.0` builds
-`HMTAPI-26.3-1.0.0.jar` and attaches it to that release, so the asset name always matches the tag.
+CI runs on published GitHub releases only. Publishing a release tagged `v26.4-1.0.0` builds
+`HMTAPI-26.4-1.0.0.jar` and attaches it to that release, so the asset name always matches the tag.
 
 The version comes from the tag, not from the pom: the workflow passes it in as
 `-Drevision=<version>` and the build writes `target/HMTAPI-<version>.jar`. A leading `v` on the tag
-is stripped, so both `v26.3-1.0.0` and `26.3-1.0.0` produce `HMTAPI-26.3-1.0.0.jar`. The `revision`
+is stripped, so both `v26.4-1.0.0` and `26.4-1.0.0` produce `HMTAPI-26.4-1.0.0.jar`. The `revision`
 property in `pom.xml` is only the default for local builds, and `plugin.yml` inside the jar picks up
 whatever version was used.
 
 Build and test the exact release jar locally with:
 
 ```bash
-mvn clean verify -Drevision=26.3-1.0.0
+mvn clean verify -Drevision=26.4-1.0.0
 ```
 
 Note that the workflow builds the tagged commit, not `main`. Any change that should ship has to be

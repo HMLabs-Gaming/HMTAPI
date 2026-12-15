@@ -4,7 +4,7 @@ main: de.jumpstone.hmtapi.HMTAPI
 description: RESTful HTTP API for Minecraft servers, configurable through PlaceholderAPI.
 authors: [HMT Network]
 website: https://github.com/TitanSMP/HMTAPI
-api-version: '26.3'
+api-version: '26.4'
 depend: [PlaceholderAPI]
 
 commands:

@@ -1,4 +1,4 @@
-# HMT Network API Configuration
+# HMTAPI Configuration
 
 ## HTTP server
 # Changing any of these values requires a server restart. Everything below
