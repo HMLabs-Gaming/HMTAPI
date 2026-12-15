@@ -43,6 +43,7 @@ jobs:
       # Hangar uses the GitHub Release asset as an external download link.
       hangar-project-slug: HMTAPI
       hangar-channel: Release
+      curseforge-project-id: "1742888"
       hangar-files: '[{"platforms":["PAPER"],"url":true,"externalUrl":"https://github.com/TitanSMP/HMTAPI/releases/download/{tag}/hmtapi-{version}.jar"}]'
     secrets:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
