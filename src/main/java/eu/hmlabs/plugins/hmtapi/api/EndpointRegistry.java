@@ -1,4 +1,4 @@
-package de.jumpstone.hmtapi.api;
+package eu.hmlabs.plugins.hmtapi.api;
 
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;

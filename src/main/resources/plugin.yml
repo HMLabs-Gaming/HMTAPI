@@ -1,6 +1,6 @@
 name: HMTAPI
 version: '${project.version}'
-main: de.jumpstone.hmtapi.HMTAPI
+main: eu.hmlabs.plugins.hmtapi.HMTAPI
 description: RESTful HTTP API for Minecraft servers, configurable through PlaceholderAPI.
 authors: [HMT Network]
 website: https://github.com/TitanSMP/HMTAPI

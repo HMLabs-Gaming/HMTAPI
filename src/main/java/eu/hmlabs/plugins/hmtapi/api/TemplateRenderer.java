@@ -1,4 +1,4 @@
-package de.jumpstone.hmtapi.api;
+package eu.hmlabs.plugins.hmtapi.api;
 
 import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;

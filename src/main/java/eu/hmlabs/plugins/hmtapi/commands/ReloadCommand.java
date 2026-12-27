@@ -1,6 +1,6 @@
-package de.jumpstone.hmtapi.commands;
+package eu.hmlabs.plugins.hmtapi.commands;
 
-import de.jumpstone.hmtapi.HMTAPI;
+import eu.hmlabs.plugins.hmtapi.HMTAPI;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;

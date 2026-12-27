@@ -1,4 +1,4 @@
-package de.jumpstone.hmtapi.api;
+package eu.hmlabs.plugins.hmtapi.api;
 
 import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.OfflinePlayer;

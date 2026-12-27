@@ -1,11 +1,11 @@
-package de.jumpstone.hmtapi;
+package eu.hmlabs.plugins.hmtapi;
 
-import de.jumpstone.hmtapi.api.ApiContext;
-import de.jumpstone.hmtapi.api.ApiServer;
-import de.jumpstone.hmtapi.api.ApiSettings;
-import de.jumpstone.hmtapi.api.EndpointRegistry;
-import de.jumpstone.hmtapi.api.Placeholders;
-import de.jumpstone.hmtapi.commands.ReloadCommand;
+import eu.hmlabs.plugins.hmtapi.api.ApiContext;
+import eu.hmlabs.plugins.hmtapi.api.ApiServer;
+import eu.hmlabs.plugins.hmtapi.api.ApiSettings;
+import eu.hmlabs.plugins.hmtapi.api.EndpointRegistry;
+import eu.hmlabs.plugins.hmtapi.api.Placeholders;
+import eu.hmlabs.plugins.hmtapi.commands.ReloadCommand;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.Server;
 import org.bukkit.command.PluginCommand;

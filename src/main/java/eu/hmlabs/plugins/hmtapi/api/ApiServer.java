@@ -1,4 +1,4 @@
-package de.jumpstone.hmtapi.api;
+package eu.hmlabs.plugins.hmtapi.api;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;

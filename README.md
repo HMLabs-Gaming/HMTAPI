@@ -36,6 +36,34 @@ dependencies, so it is deployed by copying it into the server's `plugins` folder
 
 `mvn clean install` additionally publishes the artifact to your local repository.
 
+## Breaking change for dependent plugins
+
+The move from `de.jumpstone.hmtapi` to `eu.hmlabs.plugins.hmtapi` breaks source and binary
+compatibility. Old imports no longer resolve. Plugins compiled against the old classes can
+fail to load or link at runtime. Update the dependency and all imports, including references
+in reflection strings, then rebuild and redeploy each dependent plugin with the matching HMTAPI jar.
+
+Replace `de.jumpstone:HMTAPI` with `eu.hmlabs.plugins:HMTAPI`. For the version in this checkout,
+use the following Maven dependency after installing the artifact locally.
+
+```xml
+<dependency>
+    <groupId>eu.hmlabs.plugins</groupId>
+    <artifactId>HMTAPI</artifactId>
+    <version>26.4.1-2.0.0</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+The `api` and `commands` subpackages keep their names. Example imports
+
+```java
+import eu.hmlabs.plugins.hmtapi.HMTAPI;
+import eu.hmlabs.plugins.hmtapi.api.ApiContext;
+import eu.hmlabs.plugins.hmtapi.api.ApiSettings;
+import eu.hmlabs.plugins.hmtapi.api.EndpointRegistry;
+```
+
 ## Architecture
 
 The plugin is split so that all Bukkit access lives on the server thread and the HTTP layer stays
@@ -115,7 +143,7 @@ telling the operator to restart.
 mvn test
 ```
 
-`src/test/java/de/jumpstone/hmtapi/api/` holds unit tests for the pure logic
+`src/test/java/eu/hmlabs/plugins/hmtapi/api/` holds unit tests for the pure logic
 (`RequestTarget`, `TemplateRenderer`, `Json`, `ApiSettings`, `EndpointRegistry`) and
 `ApiServerTest` for the HTTP layer. The latter starts a real `ApiServer` on a free port and drives
 it with `java.net.http.HttpClient`; the Bukkit surface is stubbed through `ApiContext`, with
@@ -139,19 +167,19 @@ No test needs a Minecraft server, and none touches the network.
 
 ### Releases
 
-CI runs on published GitHub releases only. Publishing a release tagged `v26.4.1-1.0.1` builds
-`HMTAPI-26.4.1-1.0.1.jar` and attaches it to that release, so the asset name always matches the tag.
+CI runs on published GitHub releases only. Publishing a release tagged `v26.4.1-2.0.0` builds
+`HMTAPI-26.4.1-2.0.0.jar` and attaches it to that release, so the asset name always matches the tag.
 
 The version comes from the tag, not from the pom: the workflow passes it in as
 `-Drevision=<version>` and the build writes `target/HMTAPI-<version>.jar`. A leading `v` on the tag
-is stripped, so both `v26.4.1-1.0.1` and `26.4.1-1.0.1` produce `HMTAPI-26.4.1-1.0.1.jar`. The `revision`
+is stripped, so both `v26.4.1-2.0.0` and `26.4.1-2.0.0` produce `HMTAPI-26.4.1-2.0.0.jar`. The `revision`
 property in `pom.xml` is only the default for local builds, and `plugin.yml` inside the jar picks up
 whatever version was used.
 
 Build and test the exact release jar locally with:
 
 ```bash
-mvn clean verify -Drevision=26.4.1-1.0.1
+mvn clean verify -Drevision=26.4.1-2.0.0
 ```
 
 Note that the workflow builds the tagged commit, not `main`. Any change that should ship has to be
